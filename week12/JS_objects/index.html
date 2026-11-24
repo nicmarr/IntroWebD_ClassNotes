@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JS Objects: deep dive</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Helvetica, sans-serif;
+        max-width: 42rem;
+        margin: 3rem auto;
+        padding: 0 1.5rem;
+        line-height: 1.6;
+        color: #16191f;
+      }
+      h1 {
+        font-size: 1.4rem;
+        border-bottom: 4px solid #16191f;
+        padding-bottom: 0.5rem;
+      }
+      code {
+        background: #eef2f7;
+        padding: 0.1rem 0.3rem;
+        border-radius: 3px;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+      }
+      #output {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 4px solid #16191f;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Open the Console</h1>
+
+    <p>
+      Most of this lesson prints to the console, not to the page. Press
+      <code>Cmd + Option + J</code> on a Mac or <code>F12</code> on Windows,
+      then click the Console tab.
+    </p>
+
+    <p>Save in VS Code, then refresh here to re-run the script.</p>
+
+    <!-- Section 9 asks you to put an object on the page. These three are here
+         for that. Give them content with querySelector and textContent. -->
+    <div id="output">
+      <h2 id="line-one"></h2>
+      <p id="line-two"></p>
+      <p id="line-three"></p>
+    </div>
+
+    <script>
+      // ============================================================
+      // Section 2: your first object. Replace this with your own.
+      // ============================================================
+
+      /*const me = {
+        name: 'change this',
+        lives: 'Brooklyn',
+        classes: 4,
+        hasEaten: false,
+      }
+        */
+
+      const me = {
+         name: 'nicole',
+         lives: 'Manhattan',
+         classes: 6,
+         hasEaten: true,
+         foods: ['BBQ', 'Tacos', 'Beef'],
+      }
+
+      console.log(me)
+
+      // ============================================================
+      // Work through the lesson from here. One section at a time, and
+      // keep what you wrote: later sections build on earlier ones.
+      // ============================================================
+
+       // ============================================================
+      // Section 3: Reading values, two ways
+      // ============================================================
+      
+      // Dot notation
+      console.log(me.name)
+
+      // Bracket notation
+      console.log(me['lives'])
+
+      // Usar una variable como key
+      const key = 'nicole'
+      console.log(me[key])
+
+      // tratar de acceder a una key que no existe realmente
+      console.log(me.age)
+
+     // ============================================================
+    // Section 4: Changing an object
+    // ============================================================
+    
+    // Update
+    me.classes = 5
+
+     // Add
+     me.favoriteColor = 'Mint'
+
+     // empujar otra comida al array
+     me.foods.push('Pizza')
+    console.log(me)
+
+    // ============================================================
+    // Section 5: Objects inside objects
+    // ============================================================
+
+    me.lives = {
+     city: 'New York',
+     borough: 'Manhattan',
+    }
+     console.log(me.lives.city)
+
+    // ============================================================
+    // Section 6: An array of objects
+    // ============================================================
+
+    /* THE ARRAYS USED HERE COMES FROM MY PREVIOUS HOMEWORKS (BTS ALBUMS GENERATORS)!! */
+
+     const albums = [
+    {
+      name: 'Love Yourself: Tear',
+      artist: 'BTS',
+      year: 2018,
+      isFavorite: true,
+    },
+    {
+      name: 'Love Yourself: Her',
+      artist: 'BTS',
+      year: 2017,
+      isFavorite: true,
+    },
+    {
+      name:'Arirang',
+      artist: 'BTS',
+      year: 2026,
+      isFavorite: true
+    },
+    {
+      name: 'BE',
+      artist: 'BTS',
+      year: 2020,
+      isFavorite: false,
+    },
+    {
+      name: 'Wings',
+      artist: 'BTS',
+      year: 2016,
+      isFavorite: true,
+    },
+  ]
+
+  console.log(albums.length)
+  console.log(albums[0])
+  console.log(albums[2].name)
+  console.log(albums[3].year)
+
+  // Loopeando sobre el array
+
+  for (let i = 0; i < albums.length; i++) {
+    console.log(`${albums[i].name} was released in ${albums[i].year}`)
+  }
+
+  // escogiendo uno de manera aleatoria
+
+  function pickRandom(list) {
+    return list[Math.floor(Math.random() * list.length)]
+  }
+
+  const randomAlbum = pickRandom(albums)
+
+  console.log(randomAlbum.name)
+  console.log(randomAlbum.artist)
+
+ // ============================================================
+ // Section 7: functions inside objects
+ // ============================================================
+
+ const ticket = {
+  price: 28.50,
+  serviceFee: 3.50,
+
+  totalPrice() {
+    return this.price + this.serviceFee
+  },
+
+  summary() {
+    return `Your ticket costs $${this.totalPrice()} including the service fee.`
+  },
+  }
+
+ ticket.price = 40
+ console.log(ticket.totalPrice())
+ console.log(ticket.summary())
+
+// ============================================================
+// Section 8: Looping over an object's keys
+// ============================================================
+
+ console.log(Object.keys(me))
+ console.log(Object.values(me))
+ console.log(Object.entries(me))
+
+ const keys = Object.keys(me)
+ for (let i = 0; i < keys.length; i++) {
+  const key = keys[i]
+  console.log(`${key}: ${me[key]}`)
+ }
+ me.favoriteArtist = 'BTS'
+
+// ============================================================
+// Section 9: Putting an object on the page
+// ============================================================
+
+function render() {
+  document.querySelector('#line-one').textContent = randomAlbum.name
+  document.querySelector('#line-two').textContent = `${randomAlbum.artist} (${randomAlbum.year})`
+  document.querySelector('#line-three').textContent = `Ticket price: $${ticket.totalPrice().toFixed(2)}`
+}
+ticket.price = 50
+render()
+      
+    </script>
+  </body>
+</html>
