@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hello GSAP Tweens</title>
+
+    <style type="text/css" media="screen">
+      #sb {
+        position: absolute;
+        top: 700px;
+        left: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="./img/soccer-ball.png" id="sb" />
+    <!-- 5 basketballs to bounce -->
+    <img src="./img/basket-ball.png" class="bball" />
+    <img src="./img/basket-ball.png" class="bball" />
+    <img src="./img/basket-ball.png" class="bball" />
+    <img src="./img/basket-ball.png" class="bball" />
+    <img src="./img/basket-ball.png" class="bball" />
+
+    <!-- Load GSAP core library at the bottom of our body tag -->
+    <!--
+      Older free without subscription versions
+      https://github.com/greensock/GSAP
+    -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+    <!-- Our Script using GSAP Library Functions -->
+    <script type="text/javascript">
+      // use GSAP tweens to animate our soccer ball, rotate and scale it over time
+     // gsap.to(thingToAnimate, optional duration, {options Object});
+     const sb = document.querySelector("#sb");
+       gsap.to(sb, 1, {
+        duration: 2, // cuanto dura la animacion
+        delay: 1, // cuanto tiempo espera antes de iniciar la animacion
+        x: 800,
+        y: -500,
+        rotation: 720,
+        scale: 0.5,
+        ease: 'elastic.out(1, 0.3)' // el efecto del final como de estirarse
+       })
+
+       // now we will grab thr basketballs and bounce them one by one, we will use 
+       // GSAPs querySelector to grab each item
+
+       gsap.to('.bball', {
+        y: 500,
+        duration: 1,
+        delay: 3,
+        rotation: 360,
+        ease: 'bounce.out',
+        stagger: {
+          each: 0.5, // esto de stagger : { each: 0.5 } hace que cada pelota se caiga diferente, no al mismo tiempo
+        },
+       })
+
+       //GSAP even allows a callback function when the animation completes
+
+       function ImDone() {
+        alert('I am done')
+       } 
+       // esto de aqui arriba ES PARA QUE AL FINAL SALGA UN ANUNCIO EN LA PAGINA!! quedate hasta el final de toda la animacion para ver 
+       //el fade out Y el anunicio/alert
+       
+       //now we are going to fade out our soccer and basketballs
+       gsap.to('#sb, .bball', {
+        duration: 5,
+        opacity: 0,
+        delay: 5, // guessng here becuase our animations are all chaining together, so we need to wait for them to finish before fading out
+        onComplete: ImDone
+       })
+
+
+
+    </script>
+  </body>
+</html>
