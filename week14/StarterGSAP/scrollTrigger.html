@@ -44,6 +44,7 @@
       }
 
       /* Toggled on the active link by our JS */
+      /* este es el de abajo!!! */
       .spy-nav a.is-active {
         color: #0066ff;
       }
@@ -144,11 +145,16 @@
 
             if (!link) return;
 
-           // ACABAR CON LAS NOTAS DE CLASE!!!
-         
+          // esto de abajo hace que los colores del menu cambien mientras scroleas 
+        ScrollTrigger.create({
+          trigger: section,
+          start: 'top center',
+          end: 'bottom center',
+          onToggle: (self) => {
+            link.classList.toggle('is-active', self.isActive)
+          },
+          }) 
         })
-
-
     </script>
   </body>
 </html>
